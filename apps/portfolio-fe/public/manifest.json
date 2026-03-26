@@ -1,0 +1,16 @@
+{
+  "name": "Abid Faiz — Portfolio",
+  "short_name": "AbidFaiz",
+  "icons": [
+    { 
+      "src": "/logo.svg", 
+      "sizes": "any", 
+      "type": "image/svg+xml",
+      "purpose": "any maskable" 
+    }
+  ],
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#0f1724"
+}

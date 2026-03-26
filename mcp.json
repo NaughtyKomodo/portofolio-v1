@@ -1,0 +1,116 @@
+{
+    "name": "portfolio-infrastructure",
+    "version": "1.1.0",
+    "description": "Skema Arsitektur CI/CD (Model Context Protocol Data)",
+    "components": [
+        "cicd",
+        "jenkins",
+        "grafana",
+        "docker",
+        "next_js",
+        "golang",
+        "nginx",
+        "postgre",
+        "minios3",
+        "redis"
+    ],
+    "environments": {
+        "laptop": {
+            "role": "Development & Testing",
+            "description": "Lingkungan lokal (Native OS & Docker Compose) untuk membangun dan menguji seluruh arsitektur sistem. Terdapat pendekatan pemisahan antara frontend native dan infrastruktur containerized, semuanya dikendalikan murni oleh satu file .env root (Single Source Configuration).",
+            "workflow": "Coding (Native/Local) -> Testing Integrasi API/Service (Hybrid Docker) -> Commit & Push ke GitHub",
+            "services": {
+                "frontend": {
+                    "tech": "next_js",
+                    "run_mode": "native (npm run dev)",
+                    "ports": "3000-3004",
+                    "env_dependencies": [
+                        "NEXT_PUBLIC_SITE_URL",
+                        "NEXT_PUBLIC_API_URL",
+                        "NEXT_PUBLIC_ASSET_URL"
+                    ]
+                },
+                "backend": {
+                    "tech": "golang (echo)",
+                    "run_mode": "docker-compose (local-backend) OR native",
+                    "endpoints": "http://127.0.0.1:3002/api/v1",
+                    "internal_dependencies": [
+                        "local-db:5432",
+                        "local-minio:9000",
+                        "local-redis:6379"
+                    ],
+                    "env_dependencies": [
+                        "APP_PORT",
+                        "DB_HOST",
+                        "DB_PORT",
+                        "DB_NAME",
+                        "DB_USER",
+                        "DB_PASSWORD",
+                        "DB_SSL_MODE",
+                        "MINIO_ENDPOINT",
+                        "MINIO_ROOT_USER",
+                        "MINIO_ROOT_PASSWORD",
+                        "MINIO_BUCKET_NAME",
+                        "MINIO_USE_SSL",
+                        "ADMIN_TOKEN"
+                    ]
+                },
+                "database": {
+                    "tech": "postgre",
+                    "run_mode": "docker-compose (local-db)",
+                    "active_port": 5432,
+                    "schemas": [
+                        "content",
+                        "media",
+                        "config"
+                    ],
+                    "auto_migration": "infra/migrations/init.sql",
+                    "env_dependencies": [
+                        "DB_USER",
+                        "DB_PASSWORD",
+                        "DB_NAME"
+                    ]
+                },
+                "storage": {
+                    "tech": "minios3",
+                    "run_mode": "docker-compose (local-minio)",
+                    "api_port": 9000,
+                    "console_port": 9001,
+                    "env_dependencies": [
+                        "MINIO_ROOT_USER",
+                        "MINIO_ROOT_PASSWORD"
+                    ]
+                },
+                "cache": {
+                    "tech": "redis",
+                    "run_mode": "docker-compose (local-redis)",
+                    "active_port": 6379,
+                    "env_dependencies": [
+                        "REDIS_PASSWORD"
+                    ]
+                }
+            },
+            "networking": "Hybrid Network. Frontend berjalan di Localhost Native dan mengakses Container API via Port Mapping (127.0.0.1). Service Backend, Database, MinIO, dan Redis saling berkomunikasi internal menggunakan service hostname Docker Compose.",
+            "rules": "Haram melakukan hardcode URL/Credentials pada Frontend maupun Backend. Semua Service dan Runtime WAJIB mengambil nilainya dari /.env root. Akses root/local diizinkan hanya untuk development."
+        },
+        "server_build": {
+            "role": "Image Builder & CI Pipeline",
+            "description": "Server ini hanya sebatas menarik source code terbaru via git pull dari GitHub. Otomatis membuild Docker Image statis (tanpa ENV config) untuk masing-masing services dan di-push ke Docker Hub (Ready image only).",
+            "workflow": "Pull GitHub -> Build Docker Image -> Push Image ke Docker Registry",
+            "rules": "Hanya tempat transient build. Dilarang menyimpan data production operasional."
+        },
+        "server_production": {
+            "role": "Live Production Server",
+            "description": "Lingkungan final yang 100% bersih. Hanya menarik (pull) pre-built image dari Docker Hub/Registry. Berjalan sepenuhnya tanpa hardcode, diorkestrasikan oleh docker-compose.prod.yml + file .env environment variables khusus production.",
+            "workflow": "Pull dari Docker Hub -> Inject .env Production Config -> Spin up Container Network melalui Docker Compose",
+            "rules": "Dilarang keras terdapat mentahan source code atau hardcode pada variabel app. Seluruh komunikasi antar container dijamin aman dan terisolasi melalui protokol internal docker bridge network (e.g. Nginx bertindak sebagai proxy gerbang utama)."
+        }
+    },
+    "mcp_server_config": {
+        "status": "synced_with_docker_compose",
+        "supported_tools": [
+            "get_architecture",
+            "get_environment_rules"
+        ]
+    }
+}

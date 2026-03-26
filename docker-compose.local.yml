@@ -1,0 +1,93 @@
+services:
+  db-core:
+    image: postgres:18-alpine
+    container_name: local-db
+    environment:
+      POSTGRES_USER: ${DB_USER}
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+      POSTGRES_DB: ${DB_NAME}
+    ports:
+      - "5432:5432"
+    volumes:
+      - pg_data:/var/lib/postgresql/18/docker
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${DB_USER} -d ${DB_NAME}"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  db-init:
+    image: postgres:18-alpine
+    container_name: local-db-init
+    depends_on:
+      db-core:
+        condition: service_healthy
+    environment:
+      PGPASSWORD: ${DB_PASSWORD}
+    volumes:
+      - ./infra/migrations:/migrations:ro
+    entrypoint: ["/bin/sh", "-c"]
+    command: >
+      until pg_isready -h local-db -U ${DB_USER} -d ${DB_NAME}; do
+        echo "waiting for db"; sleep 1;
+      done;
+      echo "db ready, running migrations";
+      psql -h local-db -U ${DB_USER} -d ${DB_NAME} -f /migrations/init.sql || true;
+      psql -h local-db -U ${DB_USER} -d ${DB_NAME} -f /migrations/seed.sql || true;
+      echo "migrations finished";
+    restart: "no"
+
+  portfolio-be:
+    build:
+      context: .
+      dockerfile: ./apps/portfolio-be/Dockerfile
+    container_name: local-backend
+    ports:
+      - "3002:3002"
+    environment:
+      APP_PORT: 3002
+      # PROTOKOL DOCKER: Pakai nama service internal
+      DB_HOST: local-db
+      DB_PORT: 5432
+      DB_NAME: ${DB_NAME}
+      DB_USER: ${DB_USER}
+      DB_PASSWORD: ${DB_PASSWORD}
+      DB_SSL_MODE: disable
+      MINIO_ENDPOINT: local-minio:9000
+      MINIO_ROOT_USER: ${MINIO_ROOT_USER}
+      MINIO_ROOT_PASSWORD: ${MINIO_ROOT_PASSWORD}
+      MINIO_BUCKET_NAME: ${MINIO_BUCKET_NAME}
+      MINIO_USE_SSL: "false"
+      ADMIN_TOKEN: ${ADMIN_TOKEN}
+    depends_on:
+      db-core:
+        condition: service_healthy
+      enterprise-storage:
+        condition: service_started
+
+  enterprise-storage:
+    image: minio/minio:latest
+    container_name: local-minio
+    environment:
+      MINIO_ROOT_USER: ${MINIO_ROOT_USER}
+      MINIO_ROOT_PASSWORD: ${MINIO_ROOT_PASSWORD}
+    ports:
+      - "9000:9000"
+      - "9001:9001"
+    command: server /data --console-address ":9001"
+    volumes:
+      - minio_data:/data
+
+  cache-redis:
+    image: redis:8.6-alpine
+    container_name: local-redis
+    command: redis-server --requirepass ${REDIS_PASSWORD}
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+
+volumes:
+  pg_data:
+  redis_data:
+  minio_data:

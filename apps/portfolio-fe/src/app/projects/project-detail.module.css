@@ -1,0 +1,166 @@
+/* Minimalist Modern / Tuku Style Theme */
+
+.pageWrapper {
+	background: var(--tuku-bg);
+	color: var(--tuku-black);
+	min-height: 100vh;
+	font-family: 'Inter', 'Helvetica Neue', Arial, sans-serif;
+	overflow-x: hidden;
+}
+
+/* Minimalist Header */
+.heroHeader {
+	padding: 120px 5% 60px;
+	border-bottom: 2px solid var(--tuku-black);
+	margin: 0 auto 60px;
+	max-width: 1400px;
+	text-align: left;
+}
+
+.heroTitle {
+	font-family: 'Inter', sans-serif;
+	font-size: clamp(3rem, 7vw, 6rem);
+	font-weight: 800;
+	text-transform: uppercase;
+	letter-spacing: -0.04em;
+	line-height: 0.85;
+	margin: 0;
+	color: var(--tuku-black);
+
+	/* Make long titles wrap nicely and remain readable on smaller screens */
+	white-space: normal;
+	word-break: break-word;
+	overflow-wrap: anywhere;
+}
+
+/* Grid Layout - Clean, structured, industrial */
+.polaroidGrid {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
+	gap: 40px;
+	padding: 0 5%;
+	max-width: 1400px;
+	margin: 0 auto 100px;
+}
+
+.polaroidItem {
+	background: #ffffff;
+	padding: 0;
+	border: 1px solid var(--border-color);
+	border-radius: 4px;
+	/* Slight rounded corners */
+	position: relative;
+	transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+	display: flex;
+	flex-direction: column;
+	overflow: hidden;
+
+	/* Force remove rotation usage from inline styles */
+	transform: none !important;
+	--rot: 0deg !important;
+}
+
+.polaroidItem:hover {
+	border-color: var(--tuku-black);
+	/* Flat shadow, brutalist style */
+	box-shadow: 6px 6px 0px var(--tuku-black);
+	transform: translateY(-4px) !important;
+	z-index: 10;
+}
+
+.polaroidItem img {
+	width: 100%;
+	aspect-ratio: 16/9;
+	object-fit: cover;
+	transition: filter 0.4s ease;
+	display: block;
+	margin-bottom: 0;
+	/* No margin, image touches border */
+	border-bottom: 1px solid var(--border-color);
+}
+
+@media (hover: hover) and (pointer: fine) {
+	.polaroidItem img {
+		filter: grayscale(100%);
+		/* Start B&W for that raw feel */
+	}
+
+	.polaroidItem:hover img {
+		filter: grayscale(0%);
+	}
+}
+
+.polaroidMeta {
+	padding: 16px;
+	background: #ffffff;
+	border-top: 1px solid var(--border-color);
+	display: flex;
+	flex-direction: column;
+	justify-content: flex-start;
+	min-height: 80px;
+}
+
+.label {
+	display: inline-block;
+
+	font-family: 'Courier New', Courier, monospace;
+	/* Industrial aesthetic */
+	font-size: 11px;
+	text-transform: uppercase;
+	letter-spacing: 0.1em;
+	color: var(--tuku-gray);
+	margin: 16px 16px 4px;
+}
+
+.caption {
+	font-family: 'Inter', sans-serif;
+	font-weight: 600;
+	font-size: 16px;
+	color: var(--tuku-black);
+	line-height: 1.4;
+	margin: 0 16px 24px;
+}
+
+.contentSection {
+	padding: 0 5% 120px;
+	max-width: 1400px;
+	margin: 0 auto;
+}
+
+/* Tweak header spacing on small screens */
+@media (max-width: 640px) {
+	.heroHeader {
+		padding: 80px 5% 28px;
+	}
+
+	.heroTitle {
+		font-size: clamp(1.6rem, 8vw, 2.4rem);
+		line-height: 1.05;
+	}
+
+	.polaroidGrid {
+		gap: 20px;
+		grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+	}
+}
+
+
+/* Mobile: make polaroid grid horizontally scrollable with swipe and snap */
+@media (max-width: 768px) {
+	.polaroidGrid {
+		display: flex;
+		overflow-x: auto;
+		-webkit-overflow-scrolling: touch;
+		gap: 16px;
+		padding: 24px 4%;
+		scroll-snap-type: x mandatory;
+		justify-content: flex-start;
+		scroll-padding-left: 4%;
+	}
+
+	.polaroidItem {
+		flex: 0 0 72%;
+		min-width: 220px;
+		scroll-snap-align: start;
+	}
+}

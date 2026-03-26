@@ -1,0 +1,1032 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --abid-cream: #ebe6df;
+  --abid-yellow: #f2c94c;
+  --abid-black: #1a1a1a;
+  --abid-white: #fcfaf7;
+  /* Abid inspired accents for project section */
+  --abid-green-bg: #d7e2bc;
+  --abid-blue-card: #67829a;
+  --abid-brown-footer: #8b7a6c;
+  /* Global palette / accessibility helpers */
+  --page-bg: #fcfaf7;
+  /* base page background */
+  --text-default: #1a1a1a;
+  /* primary readable text */
+  --muted-text: #6b6b6b;
+  /* secondary/muted */
+  --accent: var(--abid-yellow);
+  --accent-strong: #d49a2f;
+  --surface: #ffffff;
+  /* card surface */
+  --surface-contrast: #ffffff;
+  /* Footer palette */
+  --footer-red: #8b2b2b;
+  /* calm red */
+  --footer-text: #fff8f8;
+}
+
+body {
+  font-family: "Plus Jakarta Sans", sans-serif;
+  background-color: var(--abid-white);
+  color: var(--abid-black);
+  scroll-behavior: smooth;
+  margin: 0;
+  overflow-x: hidden;
+}
+
+.abid-yellow {
+  color: var(--abid-yellow);
+}
+
+.abid-bg-yellow {
+  background-color: var(--abid-yellow);
+}
+
+.heading-abid {
+  letter-spacing: -0.05em;
+  line-height: 0.85;
+  text-transform: uppercase;
+}
+
+/* Typography and spacing adjustments for better hierarchy and readability */
+html {
+  font-size: 16px;
+}
+
+body {
+  color: var(--text-default);
+  background-color: var(--page-bg);
+}
+
+/* Make the heading scale predictably and be less extreme on large screens */
+header .heading-abid {
+  font-size: clamp(2.2rem, 6.5vw, 5.5rem);
+  line-height: 0.92;
+}
+
+header p {
+  font-size: clamp(0.95rem, 1.2vw, 1.05rem);
+  color: var(--muted-text);
+  line-height: 1.45;
+}
+
+/* Nav readability tweaks */
+/* Default nav is small solid white via `.main-nav` class */
+nav {
+  background: transparent;
+}
+
+nav.main-nav {
+  background: var(--abid-white);
+  color: var(--abid-black);
+  box-shadow: 0 1px 0 rgba(0, 0, 0, 0.06);
+  backdrop-filter: none;
+}
+
+nav .font-bold {
+  gap: 1rem;
+}
+
+nav a {
+  font-size: 12px;
+  letter-spacing: 0.18em;
+  color: inherit;
+}
+
+/* Button sizing */
+.btn-abid {
+  padding: 0.75rem 1.6rem;
+  font-size: 0.9rem;
+}
+
+/* Project card typography */
+.abid-card {
+  font-size: 13px;
+}
+
+.abid-card-content h3 {
+  font-size: 0.95rem;
+  line-height: 1.15;
+}
+
+.abid-card-content p {
+  font-size: 0.9rem;
+  color: rgba(255, 255, 255, 0.95);
+  line-height: 1.35;
+}
+
+.abid-card-footer {
+  font-size: 0.78rem;
+}
+
+/* Skills tag sizing */
+.skill-tag {
+  font-size: 11px;
+  padding: 6px 10px;
+}
+
+/* Footer CTA sizing — reduce so it doesn't overpower header */
+.footer-cta {
+  font-size: clamp(1.8rem, 5.8vw, 4.5rem);
+  line-height: 0.95;
+}
+
+/* Improve contrast on colored surfaces where needed */
+.abid-card-content {
+  color: var(--surface-contrast);
+}
+
+/* Interactive Hero Section */
+#hero-lab-section {
+  height: 75vh;
+  min-height: 600px;
+  background-color: var(--abid-cream);
+  position: relative;
+  overflow: hidden;
+  border-top: 8px solid var(--abid-black);
+  border-bottom: 8px solid var(--abid-black);
+}
+
+/* Project Cards */
+.project-card {
+  transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.img-container {
+  position: relative;
+  background: var(--abid-black);
+  overflow: hidden;
+  transition: all 0.4s ease;
+}
+
+.project-card:hover .img-container {
+  box-shadow: 10px 10px 0px 0px var(--abid-yellow);
+  transform: translate(-5px, -5px);
+}
+
+.project-card img {
+  filter: grayscale(100%) contrast(1.1);
+  transition: all 0.6s ease;
+  opacity: 0.9;
+}
+
+.project-card:hover img {
+  filter: grayscale(0%) contrast(1);
+  transform: scale(1.05);
+  opacity: 1;
+}
+
+.card-number {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  background: var(--abid-black);
+  color: var(--abid-white);
+  padding: 0.5rem;
+  font-family: monospace;
+  font-size: 10px;
+  z-index: 10;
+}
+
+.grid-abid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 5rem 3rem;
+}
+
+/* Two-column projects layout: left = cards (scrollable 2x), right = large image */
+.projects-layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2rem;
+  align-items: stretch;
+}
+
+@media (max-width: 900px) {
+  .projects-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .projects-right {
+    order: -1;
+  }
+}
+
+/* Left column scrolls; right column fills the same height */
+.projects-left {
+  max-height: 60vh;
+  overflow-y: auto;
+  padding: 13px;
+  padding-right: 0.5rem;
+}
+
+.right-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1rem;
+}
+
+@media (max-width: 900px) {
+  .right-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.projects-right {
+  display: flex;
+  align-items: stretch;
+}
+
+.projects-right>div {
+  width: 100%;
+  height: 100%;
+}
+
+.projects-right .big-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border: 4px solid var(--abid-black);
+  display: block;
+}
+
+/* Tweak card sizing for compact left grid (smaller cards) */
+.abid-card {
+  min-height: 130px;
+}
+
+.abid-card-img-wrapper {
+  padding: 0.4rem;
+}
+
+.abid-card-img-wrapper img {
+  height: 84px;
+  object-fit: cover;
+}
+
+.abid-card-content {
+  padding: 0.6rem;
+}
+
+/* Tuku Card Style (scoped to projects section) */
+#projects {
+  background: var(--abid-green-bg);
+}
+
+.abid-card {
+  border: 2px solid var(--abid-black);
+  background: white;
+  display: flex;
+  flex-direction: column;
+  transition: all 0.28s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  overflow: hidden;
+}
+
+.abid-card:hover {
+  transform: translate(-6px, -6px);
+  box-shadow: 10px 10px 0 var(--abid-black);
+}
+
+.abid-card-img-wrapper {
+  padding: 1rem;
+  background: white;
+  border-bottom: 2px solid var(--abid-black);
+}
+
+.abid-card-content {
+  background: var(--abid-blue-card);
+  color: var(--abid-white);
+  padding: 1rem;
+  flex: 1;
+}
+
+.abid-card-footer {
+  background: var(--abid-brown-footer);
+  color: var(--abid-white);
+  padding: 0.5rem 1rem;
+  border-top: 2px solid var(--abid-black);
+  font-size: 11px;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+.abid-card img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+@media (min-width: 1024px) {
+  .card-wide {
+    grid-column: span 2;
+  }
+}
+
+.btn-abid {
+  border: 2px solid var(--abid-black);
+  padding: 1rem 2.5rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  transition: all 0.3s;
+  background: transparent;
+}
+
+.btn-abid:hover {
+  background: var(--abid-black);
+  color: var(--abid-yellow);
+  box-shadow: 6px 6px 0px 0px var(--abid-yellow);
+}
+
+.reveal {
+  animation: fadeInUp 0.8s ease forwards;
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* No border/glow by default - state changes handled instantly via JS */
+
+/* Skills marquee animation + tags (inserted per user request) */
+@keyframes marquee {
+  0% {
+    transform: translateX(0);
+  }
+
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marquee 60s linear infinite;
+}
+
+.skill-tag {
+  border: 1px solid var(--abid-black);
+  padding: 2px 8px;
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  background: white;
+  white-space: nowrap;
+  display: inline-block;
+  /* allow rotation */
+  transform-origin: center;
+}
+
+/* Abstract / messy styling: tilt cards, tags and marquee for playful layout */
+#skills .grid>div {
+  transition:
+    transform 240ms ease,
+    box-shadow 240ms ease;
+  transform-origin: 50% 10%;
+}
+
+#skills .grid>div:nth-child(6n + 1) {
+  transform: translate(-8px, -6px) rotate(-6deg);
+}
+
+#skills .grid>div:nth-child(6n + 2) {
+  transform: translate(6px, 4px) rotate(5deg);
+}
+
+#skills .grid>div:nth-child(6n + 3) {
+  transform: translate(-4px, 8px) rotate(-3deg);
+}
+
+#skills .grid>div:nth-child(6n + 4) {
+  transform: translate(4px, -4px) rotate(4deg);
+}
+
+#skills .grid>div:nth-child(6n + 5) {
+  transform: translate(-2px, 6px) rotate(-2deg);
+}
+
+#skills .grid>div:nth-child(6n + 6) {
+  transform: translate(8px, -2px) rotate(3deg);
+}
+
+/* Slightly larger shadow when hovered to emphasize depth */
+#skills .grid>div:hover {
+  box-shadow: 12px 12px 0 rgba(0, 0, 0, 0.06);
+  transform: translate(0, 0) rotate(0deg);
+  z-index: 6;
+}
+
+/* Rotate individual skill pills to look hand-placed */
+#skills .skill-tag:nth-child(odd) {
+  transform: rotate(-4deg);
+}
+
+#skills .skill-tag:nth-child(even) {
+  transform: rotate(6deg);
+}
+
+/* Marquee spans: make them uneven/rotated for abstract feel */
+.animate-marquee span {
+  transform-origin: center;
+  display: inline-block;
+}
+
+.animate-marquee span:nth-child(3n + 1) {
+  transform: rotate(-6deg) translateY(-6px);
+}
+
+.animate-marquee span:nth-child(3n + 2) {
+  transform: rotate(4deg) translateY(4px);
+}
+
+.animate-marquee span:nth-child(3n) {
+  transform: rotate(-2deg) translateY(2px);
+}
+
+/* Override: keep running text (marquee) straight as requested */
+.animate-marquee span {
+  transform: none !important;
+}
+
+/* Responsive: reduce rotations on small screens to avoid overlap */
+@media (max-width: 768px) {
+  #skills .grid>div {
+    transform: none !important;
+  }
+
+  .animate-marquee {
+    animation-duration: 80s;
+  }
+
+  .skill-tag {
+    transform: none !important;
+  }
+}
+
+/* Top header background: subtle coffee-toned texture/gradient */
+.site-hero {
+  background-color: #79a1c4;
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-position: center;
+  position: relative;
+  color: var(--abid-white);
+  overflow: hidden;
+  /* ensure enlarged profile image is clipped inside header */
+}
+
+/* Decorative profile frame for desktop hero — enlarged, top-anchored */
+.hero-profile-wrap {
+  position: absolute;
+  right: 4rem;
+  top: 2%;
+  /* moved up to sit closer to the top frame */
+  transform: translateY(0);
+  z-index: 40;
+  pointer-events: none;
+}
+
+.hero-profile-wrap .hero-accent {
+  position: absolute;
+  right: -28px;
+  top: -12px;
+  /* keep accent slightly above the image */
+  width: 26rem;
+  height: 26rem;
+  background: linear-gradient(135deg, var(--abid-yellow), #f9e8b0);
+  transform: rotate(14deg);
+  border-radius: 18px;
+  box-shadow: none;
+  /* remove shadow to avoid glass edge effect */
+  z-index: 1;
+}
+
+.hero-profile-img {
+  position: relative;
+  z-index: 2;
+  width: 36rem;
+  /* extreme enlarge */
+  height: auto;
+  border-radius: 12px;
+  border: none;
+  /* remove black border as requested */
+  display: block;
+  box-shadow: none;
+  /* remove shadow to avoid glass edge effect */
+  object-fit: cover;
+  transform: translateY(-12.5%);
+  /* lift image up to hide top transparent gap */
+}
+
+.hero-profile-badge {
+  position: absolute;
+  left: -12px;
+  bottom: -18px;
+  background: var(--abid-yellow);
+  color: var(--abid-black);
+  padding: 8px 12px;
+  font-weight: 800;
+  border-radius: 6px;
+  transform: rotate(-10deg);
+  z-index: 3;
+  box-shadow: 6px 6px 0 rgba(0, 0, 0, 0.06);
+  font-size: 0.85rem;
+}
+
+@media (min-width: 1600px) {
+  .hero-profile-wrap {
+    right: 6rem;
+    top: 2%;
+  }
+
+  .hero-profile-wrap .hero-accent {
+    width: 36rem;
+    height: 36rem;
+    right: -36px;
+    top: -20px;
+  }
+
+  .hero-profile-img {
+    width: 48rem;
+    border-width: 8px;
+  }
+
+  .hero-profile-badge {
+    left: -16px;
+    bottom: -22px;
+  }
+}
+
+@media (max-width: 900px) {
+  .hero-profile-wrap {
+    display: none !important;
+  }
+}
+
+.site-hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg,
+      rgba(255, 255, 255, 0.02),
+      rgba(0, 0, 0, 0.02));
+  pointer-events: none;
+}
+
+/* Becak track area placed above the header content for a white contrasting stripe */
+#becak-section {
+  width: 100%;
+  background: #ffffff;
+  display: block;
+  box-shadow: 0 1px 0 rgba(0, 0, 0, 0.06);
+}
+
+#becak-section .becak-inner {
+  width: 100%;
+  max-width: 1550px;
+  height: clamp(112px, 11vw, 200px);
+  margin: 0 auto;
+  position: relative;
+  overflow: hidden;
+  /* clip the becak so edges disappear at container bounds */
+}
+
+/* Becak image: large but responsive; pointer-events none so it doesn't block interactions */
+#move-becak {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  /* perfectly anchored to the bottom edge */
+  width: clamp(120px, 28vw, 840px);
+  /* allows 3x scale on large screens */
+  pointer-events: none;
+  image-rendering: optimizeQuality;
+  will-change: transform;
+  transition: transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+#move-becak.becak-rot-front {
+  transform-origin: 89% 85%;
+  transform: rotate(8deg);
+  animation: becak-bob 0.6s ease-in-out infinite alternate;
+}
+
+@keyframes becak-bob {
+  from {
+    transform: rotate(8deg);
+  }
+
+  to {
+    transform: rotate(12deg);
+  }
+}
+
+/* Make becak size on mobile match desktop scale more closely */
+@media (max-width: 900px) {
+  #move-becak {
+    width: 80vw;
+    max-width: 840px;
+    bottom: 0;
+    /* perfectly anchored on mobile */
+    right: 4%;
+  }
+
+  /* Balanced becak section height on mobile (increased to prevent bottom wheel cutoff) */
+  #becak-section .becak-inner {
+    height: clamp(90px, 32vw, 155px);
+  }
+
+  /* Prevent fixed navbar from overlapping the becak on mobile */
+  #becak-section {
+    padding-top: 35px;
+    /* approx navbar height on mobile */
+  }
+}
+
+/* Make hero background wider so it can pan left/right */
+#hero-bg {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 160%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 120ms linear;
+  will-change: transform;
+}
+
+/* Nav color switching for readability: white on hero, dark on page */
+nav {
+  color: var(--abid-white);
+}
+
+nav a {
+  color: inherit;
+}
+
+nav svg {
+  color: inherit;
+}
+
+nav.scrolled {
+  color: var(--text-default);
+}
+
+/* Ensure hero text is readable */
+.site-hero h1,
+.site-hero h2,
+.site-hero p,
+.site-hero .btn-abid,
+.site-hero .reveal {
+  color: var(--abid-white);
+}
+
+.site-hero .abid-yellow {
+  color: var(--abid-yellow);
+}
+
+/* Button on hero: white outline, invert on hover to yellow */
+.site-hero .btn-abid {
+  border-color: rgba(255, 255, 255, 0.95);
+  color: rgba(255, 255, 255, 0.95);
+  background: transparent;
+}
+
+.site-hero .btn-abid:hover {
+  background: var(--abid-yellow);
+  color: var(--abid-black);
+  box-shadow: none;
+}
+
+/* Responsive breakpoints */
+/* Very small (iPhone SE) */
+@media (max-width: 375px) {
+  header {
+    padding-left: 12px;
+    padding-right: 12px;
+  }
+
+  .reveal h2 {
+    font-size: 10px;
+  }
+
+  header .heading-abid {
+    font-size: 2.4rem;
+  }
+
+  .abid-card {
+    min-height: 120px;
+    width: 260px;
+  }
+
+  .right-grid {
+    display: flex;
+    gap: 1rem;
+  }
+
+  .projects-left {
+    overflow-x: auto;
+    overflow-y: hidden;
+    -webkit-overflow-scrolling: touch;
+    padding-bottom: 1rem;
+    scroll-snap-type: x mandatory;
+  }
+
+  .right-grid>.abid-card {
+    scroll-snap-align: center;
+    flex: 0 0 260px;
+  }
+
+  .projects-right {
+    order: 2;
+    margin-top: 1rem;
+  }
+
+  #projects {
+    padding-top: 2rem;
+    padding-bottom: 3rem;
+  }
+
+  .skill-tag {
+    font-size: 11px;
+  }
+
+  nav {
+    padding-left: 10px;
+    padding-right: 10px;
+  }
+}
+
+/* Mobile (<=900px) — enable horizontal card scrolling and stack layout */
+@media (max-width: 900px) {
+  .projects-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .projects-left {
+    max-height: none;
+    overflow-x: auto;
+    overflow-y: hidden;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .right-grid {
+    display: flex;
+    gap: 1rem;
+    align-items: stretch;
+  }
+
+  .right-grid>.abid-card {
+    flex: 0 0 280px;
+    scroll-snap-align: center;
+  }
+
+  .projects-right {
+    order: 2;
+  }
+
+  .projects-right .big-image {
+    height: 220px;
+    object-fit: cover;
+  }
+
+  /* Make hero smaller on mobile so character scales down */
+  #hero-lab-section {
+    height: clamp(48vh, 60vh, 75vh);
+    min-height: 420px;
+  }
+
+  #main-character {
+    width: auto !important;
+    max-height: 55%;
+    height: auto !important;
+    image-rendering: optimizeQuality;
+  }
+
+  #desk-img {
+    width: 140% !important;
+    transform: translateY(25%) !important;
+  }
+
+  /* nav mobile: show hamburger */
+  #mobile-hamburger {
+    display: flex;
+  }
+
+  /* Mobile: make hero horizontally pannable with fixed scene size */
+  #hero-lab-section {
+    overflow-x: auto;
+    overflow-y: hidden;
+    -webkit-overflow-scrolling: touch;
+    touch-action: pan-x;
+    /* allow horizontal pan only */
+    -ms-touch-action: pan-x;
+  }
+
+  #hero-pan {
+    width: 1200px;
+    min-width: 1200px;
+    height: 100%;
+  }
+
+  #hero-bg {
+    width: 1200px !important;
+    height: 100% !important;
+    object-fit: cover;
+  }
+
+  /* Let JS synchronize desk width with the background; avoid hard-coded px here */
+  #desk-img {
+    width: auto !important;
+  }
+
+  #main-character {
+    height: 360px !important;
+    max-height: none !important;
+    bottom: 12% !important;
+  }
+
+  /* ensure hero-pan is horizontally centered when scrolled to middle by JS */
+  #hero-lab-section::-webkit-scrollbar {
+    height: 8px;
+  }
+
+  #hero-lab-section {
+    scrollbar-width: thin;
+  }
+
+  /* Mobile: hamburger menu text should be visible on white background */
+  #mobile-menu nav a {
+    color: var(--abid-black);
+  }
+
+  #mobile-menu .font-extrabold {
+    color: var(--abid-black);
+  }
+
+  #mobile-menu #mobile-close {
+    background: var(--abid-black);
+    color: var(--abid-white);
+  }
+
+  /* Reduce prominent headings on mobile to avoid overwhelming the viewport */
+  #projects .heading-abid {
+    font-size: 2.4rem !important;
+  }
+
+  footer .footer-cta {
+    font-size: clamp(1.6rem, 6vw, 3.2rem) !important;
+  }
+}
+
+/* Large screens / TV (>=1600px) — increase spacing and font sizes */
+@media (min-width: 1600px) {
+  html {
+    font-size: 17px;
+  }
+
+  header .heading-abid {
+    font-size: clamp(3rem, 9vw, 7rem);
+  }
+
+  .projects-left {
+    max-height: 70vh;
+  }
+
+  .projects-right .big-image {
+    height: 100%;
+  }
+
+  .footer-cta {
+    font-size: clamp(3rem, 8vw, 8rem);
+  }
+
+  /* Watermark / footer large text sizing and responsive tweaks */
+  .watermark {
+    pointer-events: none;
+    user-select: none;
+    mix-blend-mode: normal;
+  }
+
+  footer .heading-abid.watermark {
+    font-size: 12vw;
+    opacity: 0.04;
+  }
+
+  @media (max-width: 900px) {
+    footer {
+      padding-top: 2rem;
+      padding-bottom: 2rem;
+    }
+
+    /* Make watermark visible on mobile: use faint white color and keep it inside footer bounds */
+    footer .heading-abid.watermark {
+      font-size: 8vw;
+      opacity: 1;
+      color: rgba(255, 255, 255, 0.1);
+      right: 1rem;
+      bottom: 0.5rem;
+      transform: none;
+    }
+  }
+}
+
+/* Swipe Hint */
+.swipe-hint {
+  position: absolute;
+  bottom: 4.2rem;
+  left: 1.5rem;
+  z-index: 50;
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+  pointer-events: none;
+}
+
+.swipe-hint-inner {
+  background: rgba(26, 26, 26, 0.8);
+  color: #fff;
+  padding: 8px 16px;
+  border-radius: 20px;
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  font-weight: 700;
+  backdrop-filter: blur(4px);
+  animation: pulse-swipe 2s infinite;
+}
+
+.swipe-arrow {
+  font-size: 14px;
+}
+
+@keyframes pulse-swipe {
+  0% {
+    transform: scale(0.95);
+    opacity: 0.8;
+  }
+
+  50% {
+    transform: scale(1.05);
+    opacity: 1;
+  }
+
+  100% {
+    transform: scale(0.95);
+    opacity: 0.8;
+  }
+}
+
+/* Lightbox Animations */
+.animate-in {
+  animation-duration: 300ms;
+  animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+  animation-fill-mode: forwards;
+}
+
+.fade-in {
+  animation-name: fadeIn;
+}
+
+.zoom-in-95 {
+  animation-name: zoomIn95;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes zoomIn95 {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
