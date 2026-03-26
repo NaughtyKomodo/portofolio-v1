@@ -1,0 +1,63 @@
+# ==============================================================
+# ENTERPRISE PORTFOLIO GITIGNORE - FINAL AUDIT
+# ==============================================================
+
+# --- MCP & ARCHITECTURE (DO NOT IGNORE!) ---
+# mcp.json harus tetap ada di GitHub agar Builder Server paham context.
+
+# --- Secrets & Config (CRITICAL) ---
+.env
+.env.local
+.env.*.local
+*.pem
+*.key
+
+# --- Infrastructure Data (Persistence) ---
+# Kita simpan cetakannya (sql), tapi buang isinya (data).
+infra/postgres_data/
+infra/minio_data/
+infra/redis_data/
+infra/prometheus/data/
+**/dump.rdb
+
+# --- Frontend (Next.js) ---
+# Berdasarkan tree kamu, ini wajib dibersihkan:
+**/node_modules/
+**/.next/
+**/out/
+**/build/
+.DS_Store
+
+# --- Backend (Golang) ---
+# Installer yang nyangkut di tree kamu:
+apps/portfolio-be/*.tar.gz
+# Binary hasil build:
+apps/portfolio-be/engine
+binary/
+bin/
+
+# --- Logs & Temp ---
+*.log
+logs/
+.cache/
+
+# IDE / editor
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+
+# Node debug
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Build / coverage
+dist/
+coverage/
+
+# dotenv variants
+.env.*
+.env.production
+.env.test
