@@ -1,0 +1,89 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f4f4f0;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #bbb;
+  border-radius: 10px;
+  border: 3px solid #f4f4f0;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #888;
+}
+
+@layer base {
+  :root {
+    --bg-color: #f4f4f0;
+    --text-main: #111111;
+    --border-color: rgba(17, 17, 17, 0.15);
+    --content-width: 1267px;
+  }
+
+  * {
+    /* High-performance rendering */
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    /* Prevent layout shifts */
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: auto !important;
+    overflow-x: hidden;
+  }
+
+  body {
+    overflow-x: hidden;
+  }
+}
+
+@layer base {
+  body {
+    @apply antialiased relative min-h-screen;
+    background-color: var(--bg-color);
+    color: var(--text-main);
+    overscroll-behavior: none;
+  }
+}
+
+@layer utilities {
+  .hairline-b {
+    border-bottom: 1px solid var(--border-color);
+  }
+
+  .hairline-t {
+    border-top: 1px solid var(--border-color);
+  }
+
+  .container-fluid {
+    width: min(88%, var(--content-width));
+    margin-inline: auto;
+  }
+
+  .serif-font {
+    font-family: var(--font-newsreader);
+  }
+
+  .sans-font {
+    font-family: var(--font-inter);
+  }
+}
+
+/* Anthropic Gradient Effects */
+.gradient-bg {
+  @apply absolute left-1/2 -translate-x-1/2 w-[80vw] h-[80vw] max-w-[800px] max-h-[800px] -z-10 pointer-events-none;
+  top: -10%;
+  background: radial-gradient(circle, rgba(235, 160, 115, 0.4) 0%, rgba(200, 210, 230, 0.4) 40%, rgba(244, 244, 240, 0) 70%);
+  filter: blur(60px);
+}
