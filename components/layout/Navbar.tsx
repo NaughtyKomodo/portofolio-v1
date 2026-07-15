@@ -6,12 +6,15 @@ import { navLinks, siteConfig } from "@/data/portfolio-data";
 import Link from "next/link";
 import { Menu, X } from "lucide-react";
 import { useLenis } from "@/components/ui/SmoothScroll";
+import { usePathname } from "next/navigation";
 
 const TYPE_SPEED = 90;
 const ERASE_SPEED = 50;
 const DELAY = 1600;
 
 export function Navbar() {
+  const pathname = usePathname();
+  const isHome = pathname === "/";
   const { scrollYProgress } = useScroll();
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const lenis = useLenis();
@@ -74,15 +77,15 @@ export function Navbar() {
       const now = new Date();
       const days = ["SUNDAY", "MONDAY", "TUESDAY", "WEDNESDAY", "THURSDAY", "FRIDAY", "SATURDAY"];
       const months = ["JANUARY", "FEBRUARY", "MARCH", "APRIL", "MAY", "JUNE", "JULY", "AUGUST", "SEPTEMBER", "OCTOBER", "NOVEMBER", "DECEMBER"];
-      
+
       const dayName = days[now.getDay()];
       const dateNum = now.getDate();
       const monthName = months[now.getMonth()];
       const year = now.getFullYear();
-      
+
       setEditionInfo(`${dayName}, ${monthName} ${dateNum}, ${year}`);
     };
-    
+
     updateTime();
     // Update once a day or keep interval
     const interval = setInterval(updateTime, 60000);
@@ -92,7 +95,7 @@ export function Navbar() {
   return (
     <>
       <nav className="fixed top-0 left-0 right-0 w-full z-[100] bg-[#F9F9F7] border-b border-[#111111]">
-        {/* Top Editorial Masthead bar (Desktop only) with perfect grid centering */}
+        {/* Top Editorial Masthead bar (Desktop only) with perfect grid centering (All pages) */}
         <div className="hidden md:grid grid-cols-3 border-b border-[#111111] px-6 py-2 items-center text-[10px] font-mono uppercase tracking-widest text-[#111111] w-full">
           <div className="text-left">VOL. I | NO. 1</div>
           <div className="text-center font-bold">{editionInfo || "LOADING DATE..."}</div>
@@ -103,10 +106,12 @@ export function Navbar() {
         <div className="max-w-[1440px] mx-auto px-6 py-4 flex justify-between items-center">
           <Link href="/" className="text-xl md:text-2xl font-serif font-black tracking-tighter group text-[#111111]">
             <span className="group-hover:text-[#CC0000] transition-colors">{siteConfig.metadata.author}</span>
-            <span className="font-mono text-xs uppercase tracking-widest font-normal ml-3 border-l border-[#111111] pl-3 text-neutral-600">
-              {displayedRole}
-              <span className="inline-block ml-0.5 animate-blink opacity-100 text-[#CC0000]">▌</span>
-            </span>
+            {isHome && (
+              <span className="font-mono text-xs uppercase tracking-widest font-normal ml-3 border-l border-[#111111] pl-3 text-neutral-600">
+                {displayedRole}
+                <span className="inline-block ml-0.5 animate-blink opacity-100 text-[#CC0000]">▌</span>
+              </span>
+            )}
           </Link>
 
           {/* Desktop Menu */}

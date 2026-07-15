@@ -13,16 +13,7 @@ export function TentangSection() {
   const remainingParagraph = firstParagraph.slice(1);
 
   return (
-    <section className="bg-[#F9F9F7] text-[#111111] py-16 md:py-24 min-h-screen overflow-hidden relative">
-      {/* Newspaper banner */}
-      <div className="border-b-4 border-t-2 border-[#111111] py-3 mb-12">
-        <div className="max-w-screen-xl mx-auto px-4 flex justify-between items-center text-[10px] font-mono uppercase tracking-widest text-[#111111]">
-          <span>BIOGRAPHY // EDITORIAL VIEW</span>
-          <span>THE PROFILE ARTICLE</span>
-          <span>PRINTED IN INDONESIA</span>
-        </div>
-      </div>
-
+    <section className="bg-[#F9F9F7] text-[#111111] pt-16 md:pt-20 pb-16 md:pb-24 min-h-screen overflow-hidden relative">
       <div className="max-w-screen-xl mx-auto px-4 relative z-10">
         <div className="max-w-4xl mx-auto">
           <div className="flex flex-col gap-8">

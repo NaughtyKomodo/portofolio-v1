@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import Image from "next/image";
 import { footerContent, siteConfig } from "@/data/portfolio-data";
 import { motion } from "framer-motion";
 
@@ -30,6 +31,15 @@ export function Footer() {
         <div className="grid md:grid-cols-12 gap-8 py-12 border-t border-b border-[#111111]">
           {/* Main info */}
           <div className="md:col-span-6 border-b md:border-b-0 md:border-r border-[#111111] pb-8 md:pb-0 md:pr-8">
+            {siteConfig.assets.logo && (
+              <Image 
+                src={siteConfig.assets.logo} 
+                alt="Logo" 
+                width={80} 
+                height={80} 
+                className="mb-4 object-contain filter dark:invert" 
+              />
+            )}
             <h2 className="text-3xl font-serif font-black tracking-tight mb-4">
               {footerContent.title}
             </h2>

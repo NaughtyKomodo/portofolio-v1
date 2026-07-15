@@ -12,23 +12,16 @@ export function HeroSection() {
     e.preventDefault();
     if (lenis) {
       const isMobile = window.innerWidth < 768;
-      lenis.scrollTo("#projects", { 
+      lenis.scrollTo("#projects", {
         duration: 1.5,
-        offset: isMobile ? 60 : 20, 
+        offset: isMobile ? 60 : 20,
         easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t))
       });
     }
   };
 
   return (
-    <section className="relative pt-24 pb-12 overflow-hidden flex flex-col justify-center bg-[#F9F9F7]">
-      {/* Decorative Editorial Border Top */}
-      <div className="border-t-4 border-b-2 border-[#111111] py-3 mb-10 w-full">
-        <div className="max-w-screen-xl mx-auto px-4 text-center text-[10px] font-mono uppercase tracking-widest text-[#111111] w-full">
-          <span>ARCHITECTURE • CYBER SECURITY • DEVELOPMENT</span>
-        </div>
-      </div>
-
+    <section className="relative pt-28 md:pt-36 pb-12 overflow-hidden flex flex-col justify-center bg-[#F9F9F7]">
       <div className="max-w-screen-xl mx-auto px-4 relative z-10 w-full">
         <StaggerContainer className="grid lg:grid-cols-12 gap-8 lg:gap-12 lg:items-end">
 

@@ -27,7 +27,7 @@ export default function ProyekLoading() {
                 className="bg-white p-3 md:p-5 shadow-2xl transform rotate-2"
               >
                 <div className="relative aspect-[4/5] w-full mb-4 overflow-hidden bg-gray-100">
-                  <Skeleton className="w-full h-full" animate={false} />
+                  <Skeleton className="w-full h-full" />
                 </div>
                 <Skeleton className="h-4 w-1/2 mx-auto" />
               </div>
