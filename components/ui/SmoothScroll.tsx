@@ -24,7 +24,7 @@ export function SmoothScroll({ children }: { children: ReactNode }) {
       lerp: 0.1,
       smoothWheel: true,
       wheelMultiplier: 1.1,
-      touchMultiplier: 1.5,
+      syncTouch: false,
       infinite: false,
     });
 
