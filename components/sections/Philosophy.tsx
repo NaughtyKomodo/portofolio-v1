@@ -1,141 +1,88 @@
 "use client";
 
 import { philosophyContent, siteConfig } from "@/data/portfolio-data";
-import { useRef } from "react";
 import Image from "next/image";
-import { motion, useScroll, useTransform, useMotionTemplate } from "framer-motion";
+import { motion, useScroll, useTransform } from "framer-motion";
 import { ArrowRight } from "lucide-react";
+import { useRef } from "react";
 
 export function Philosophy() {
   const sectionRef = useRef<HTMLElement>(null);
-  const { scrollY } = useScroll();
+  const { scrollYProgress } = useScroll({
+    target: sectionRef,
+    offset: ["start end", "end start"]
+  });
 
-  const paddingX = useTransform(scrollY, [0, 400], ["16vw", "0vw"]);
-  const marginY = useTransform(scrollY, [0, 400], ["48px", "0px"]);
-  const borderRadius = useTransform(scrollY, [0, 400], ["24px", "0px"]);
-  const contentPaddingY = useTransform(scrollY, [0, 400], ["0px", "48px"]);
-
-  const itemReveal = {
-    hidden: { opacity: 0, y: 40 },
-    show: {
-      opacity: 1,
-      y: 0,
-      transition: { duration: 0.8, ease: "easeOut" }
-    }
-  };
-
-  const imageGrayscale = useTransform(scrollY, [0, 400], [1, 0]);
-  const imageOpacity = useTransform(scrollY, [0, 400], [0.4, 1]);
+  // Map scroll progress to horizontal padding and top margin for the expanding effect
+  const paddingX = useTransform(scrollYProgress, [0, 0.45], ["24vw", "0vw"]);
+  const paddingTop = useTransform(scrollYProgress, [0, 0.45], ["48px", "0px"]);
 
   return (
-    <section ref={sectionRef} className="w-full bg-[#f4f4f0] relative overflow-hidden">
+    <section ref={sectionRef} className="w-full bg-[#F9F9F7] overflow-hidden">
       <motion.div
         style={{
           paddingLeft: paddingX,
           paddingRight: paddingX,
-          paddingTop: marginY
+          paddingTop: paddingTop,
         }}
         className="w-full"
       >
-        <motion.div
-          style={{ borderRadius }}
-          className="bg-[#191918] text-[#f4f4f0] w-full overflow-hidden mx-auto relative"
-        >
-          <motion.div
-            style={{ paddingTop: contentPaddingY, paddingBottom: contentPaddingY }}
-            className="flex flex-col-reverse lg:grid lg:grid-cols-[1.1fr_1fr] gap-12 lg:gap-16 items-center px-[6vw] md:px-12 py-12 lg:py-0 w-full max-w-[1267px] mx-auto"
-          >
-            <div className="flex flex-col w-full py-12 lg:py-0">
-              <motion.div
-                variants={itemReveal}
-                initial="hidden"
-                whileInView="show"
-                viewport={{ once: true, amount: 0.1 }}
-                className="text-[11px] uppercase tracking-[0.2em] font-bold text-white/50 mb-6"
-              >
-                {siteConfig.labels.approach}
-              </motion.div>
+        <div className="w-full bg-[#111111] text-[#F9F9F7] py-16 md:py-24 relative overflow-hidden border-b-4 border-[#111111]">
+          <div className="max-w-screen-xl mx-auto px-6 md:px-12 relative z-10">
+            <div className="grid lg:grid-cols-12 gap-12 items-center">
 
-              <motion.h2
-                variants={itemReveal}
-                initial="hidden"
-                whileInView="show"
-                viewport={{ once: true, amount: 0.1 }}
-                className="text-[clamp(2.5rem,5vw,4.5rem)] font-light leading-[1.05] tracking-tight mb-6 whitespace-pre-line"
-              >
-                {philosophyContent.title}
-              </motion.h2>
+              {/* Left Column - Content */}
+              <div className="lg:col-span-7 flex flex-col justify-center">
+                <div className="font-mono text-xs uppercase tracking-widest text-[#CC0000] font-bold mb-6">
+                  [ {siteConfig.labels.approach} ]
+                </div>
 
-              <motion.div
-                variants={{
-                  hidden: { opacity: 0, y: 40 },
-                  show: { opacity: 1, y: 0, transition: { duration: 0.7, delay: 0.1, ease: "easeOut" } }
-                }}
-                initial="hidden"
-                whileInView="show"
-                viewport={{ once: true, amount: 0.1 }}
-              >
-                <div className="bg-[#f4f4f0]/10 h-[1px] w-full max-w-[200px] mb-8" />
-              </motion.div>
+                <h2 className="text-3xl sm:text-5xl lg:text-6xl font-serif font-black leading-[1.0] tracking-tighter mb-8 text-left whitespace-pre-line">
+                  {philosophyContent.title}
+                </h2>
 
-              <motion.p
-                variants={{
-                  hidden: { opacity: 0, y: 40 },
-                  show: { opacity: 1, y: 0, transition: { duration: 0.7, delay: 0.15, ease: "easeOut" } }
-                }}
-                initial="hidden"
-                whileInView="show"
-                viewport={{ once: true, amount: 0.1 }}
-                className="text-lg text-white/80 font-light leading-relaxed mb-8 max-w-lg"
-              >
-                {philosophyContent.description}
-              </motion.p>
+                <div className="border-t border-[#F9F9F7]/20 w-32 mb-8" />
 
-              <motion.div
-                variants={{
-                  hidden: { opacity: 0, y: 40 },
-                  show: { opacity: 1, y: 0, transition: { duration: 0.7, delay: 0.25, ease: "easeOut" } }
-                }}
-                initial="hidden"
-                whileInView="show"
-                viewport={{ once: true, amount: 0.1 }}
-              >
-                <a href={philosophyContent.linkHref} className="group inline-flex items-center gap-4 cursor-pointer hover:opacity-80 transition-opacity w-fit mt-2">
-                  <span className="font-semibold text-sm">{philosophyContent.linkText}</span>
-                  <div className="w-10 h-[1px] bg-white relative">
-                    <ArrowRight className="w-4 h-4 absolute -right-1 -top-[7px] transform translate-x-0 group-hover:translate-x-2 transition-transform duration-300" />
+                <p className="font-body text-lg text-neutral-300 leading-relaxed mb-8 text-justify">
+                  {philosophyContent.description}
+                </p>
+
+                <div>
+                  <a
+                    href={philosophyContent.linkHref}
+                    className="group inline-flex items-center gap-3 border border-[#F9F9F7] px-6 py-3.5 text-xs font-mono font-bold tracking-widest uppercase hover:bg-[#F9F9F7] hover:text-[#111111] transition-all duration-200"
+                  >
+                    <span>{philosophyContent.linkText}</span>
+                    <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+                  </a>
+                </div>
+              </div>
+
+              {/* Right Column - Grayscale/Sepia Image */}
+              <div className="lg:col-span-5 w-full">
+                <div className="border-4 border-[#F9F9F7] p-2 bg-[#111111] relative aspect-[4/5] overflow-hidden">
+                  <div className="relative w-full h-full grayscale hover:grayscale-0 transition-all duration-500 bg-neutral-900">
+                    <Image
+                      src={philosophyContent.imageUrl}
+                      alt={siteConfig.labels.philosophyTag}
+                      fill
+                      priority={true}
+                      className="object-cover"
+                      sizes="(max-width: 1024px) 100vw, 33vw"
+                    />
                   </div>
-                </a>
-              </motion.div>
-            </div>
+                </div>
+                <div className="text-[10px] font-mono uppercase tracking-widest text-neutral-400 mt-3 text-right">
+                  FIG. 1.2 // PIPELINE & INTEGRATION SYSTEM
+                </div>
+              </div>
 
-            <motion.div
-              variants={itemReveal}
-              initial="hidden"
-              whileInView="show"
-              viewport={{ once: true, amount: 0.1 }}
-              className="w-full relative aspect-[4/5] max-w-[480px] lg:max-w-full lg:aspect-[3/4] overflow-hidden mx-auto p-4 md:p-8 lg:p-14"
-            >
-              <motion.div
-                style={{
-                  opacity: imageOpacity,
-                  filter: useMotionTemplate`grayscale(${imageGrayscale})`
-                }}
-                className="relative w-full h-full rounded-2xl overflow-hidden shadow-2xl"
-              >
-                <Image
-                  src={philosophyContent.imageUrl}
-                  alt={siteConfig.labels.philosophyTag}
-                  fill
-                  priority={true}
-                  className="object-cover"
-                  sizes="(max-width: 1024px) 100vw, 50vw"
-                />
-              </motion.div>
-            </motion.div>
-          </motion.div>
-        </motion.div>
+            </div>
+          </div>
+        </div>
       </motion.div>
     </section>
   );
 }
+
+

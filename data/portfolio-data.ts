@@ -104,13 +104,13 @@ export const navLinks: NavLink[] = [
 ];
 
 export const heroContent = {
-  title: "Keamanan siber dan\nsistem presisi yang\nmengutamakan etika.",
+  title: "Keamanan siber dan sistem presisi yang mengutamakan etika.",
   description: "Abid Faiz Saladin fokus membangun infrastruktur digital yang aman, reliabel, dan transparan bagi masa depan.",
   hireMeLink: siteConfig.links.whatsapp,
 };
 
 export const philosophyContent = {
-  title: "Mementingkan CI/CD\n& siklus SDLC yang presisi.",
+  title: "Mementingkan CI/CD\n& SDLC yang presisi.",
   description: "Layaknya membangun fondasi yang kokoh, setiap baris kode selalu melewati proses pengujian terotomasi hingga siap masuk ke ranah produksi, meminimalisir eror dan meningkatkan skalabilitas.",
   linkText: "Pelajari alur kerja saya",
   linkHref: siteConfig.links.defaultNotFound,

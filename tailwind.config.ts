@@ -19,33 +19,35 @@ const config: Config = {
     },
     extend: {
       colors: {
-        background: "var(--bg-color)",
-        foreground: "var(--text-main)",
-        border: "var(--border-color)",
+        background: "#F9F9F7",
+        foreground: "#111111",
+        border: "#111111",
+        muted: {
+          DEFAULT: "#E5E5E0",
+          foreground: "#737373",
+        },
+        accent: {
+          DEFAULT: "#CC0000",
+          foreground: "#F9F9F7",
+        },
         primary: {
           DEFAULT: "#111111",
-          foreground: "#f4f4f0",
+          foreground: "#F9F9F7",
         },
         card: {
-          DEFAULT: "var(--bg-color)",
+          DEFAULT: "#F9F9F7",
         },
       },
       fontFamily: {
-        sans: ["var(--font-inter)"],
-        serif: ["var(--font-newsreader)"],
+        sans: ["Plus Jakarta Sans", "sans-serif"],
+        serif: ["Plus Jakarta Sans", "sans-serif"],
+        body: ["Plus Jakarta Sans", "sans-serif"],
+        mono: ["Plus Jakarta Sans", "sans-serif"],
       },
       keyframes: {
         marquee: {
           "0%": { transform: "translateX(0%)" },
           "100%": { transform: "translateX(-50%)" },
-        },
-        rotateGradient: {
-          "0%": { transform: "translateX(-50%) rotate(0deg)" },
-          "100%": { transform: "translateX(-50%) rotate(360deg)" },
-        },
-        breathe: {
-          "0%, 100%": { opacity: "0.6", transform: "translateX(-50%) scale(1)" },
-          "50%": { opacity: "0.8", transform: "translateX(-50%) scale(1.05)" },
         },
         blink: {
           "0%, 50%, 100%": { opacity: "0" },
@@ -53,9 +55,7 @@ const config: Config = {
         }
       },
       animation: {
-        marquee: "marquee 25s linear infinite",
-        "bg-rotate": "rotateGradient 20s linear infinite",
-        "bg-breathe": "breathe 10s ease-in-out infinite",
+        marquee: "marquee 160s linear infinite",
         blink: "blink 1s infinite",
       },
     },
@@ -64,3 +64,4 @@ const config: Config = {
 } satisfies Config;
 
 export default config;
+
